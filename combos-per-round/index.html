@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Combos Per Round? Heavy Bag Combo Calculator (free)</title>
+<meta name="description" content="Free calculator: how many punch combinations a coach or app calls in one boxing round, per workout and per session, by level (beginner, intermediate, advanced). Based on a 7, 5 or 4 second gap between callouts.">
+<link rel="canonical" href="https://ricco020.github.io/boxing-round-timer-calculator/combos-per-round/">
+<style>
+:root{--ink:#121417;--paper:#f1efe9;--acc:#d7261e;--line:#d9d4c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:840px;margin:0 auto;padding:26px 16px 60px}
+h1{font:900 clamp(28px,6vw,46px)/1.05 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:800 24px/1.2 Georgia,serif;margin-top:34px}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--acc);padding:16px;margin:20px 0;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin-bottom:10px}
+label{font:700 12px monospace;text-transform:uppercase}
+input,select{font:700 17px monospace;padding:6px;border:2px solid var(--ink);background:#fff;display:block;width:120px}
+table{border-collapse:collapse;width:100%;font:15px monospace}
+td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+.big{font:900 34px Impact,sans-serif;color:var(--acc)}
+.app{border:3px dashed var(--acc);padding:14px;margin-top:30px;background:#fff4f2}
+.app a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:700 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>How many combos in <em>one round</em> on the heavy bag?</h1>
+<p>A 3-minute round is not 180 seconds of combinations: the first call comes 2 seconds after the bell and the last one stops 2 seconds before it. At a 5-second gap (intermediate), that is 36 combos in a round and 432 in a 12-round session. Set your round, your rounds and your level.</p>
+<section class="card">
+<div class="row">
+<label>Level<select id="lv"><option value="7">Beginner (7 s)</option><option value="5" selected>Intermediate (5 s)</option><option value="4">Advanced (4 s)</option></select></label>
+<label>Round (sec)<input id="w" type="number" min="10" max="900" value="180"></label>
+<label>Rounds<input id="r" type="number" min="1" max="99" value="12"></label>
+<label>Gap (sec)<input id="g" type="number" min="2" max="30" value="5"></label>
+</div>
+<p><span class="big" id="pr"></span> combos per round, <strong id="tot"></strong> in the whole session. One call every <strong id="gv"></strong> s, first at 2 s, last before <strong id="last"></strong> s.</p>
+<table id="t"><thead><tr><th>Level</th><th>Gap</th><th>Per round</th><th>Whole session</th></tr></thead><tbody></tbody></table>
+</section>
+<h2>The formula</h2>
+<p>Combos per round = number of calls at 2 s, 2 + gap, 2 + 2 x gap... that land before the last 2 seconds of the round, which is the round length minus 4 seconds, divided by the gap and rounded up. Session total = combos per round x number of rounds. Rest periods call nothing, so a 12-round session at 3 minutes with 1 minute rest has 36 minutes of calling, not 47.</p>
+<h2>Which gap to pick</h2>
+<p>7 seconds leaves time for a 2 or 3 punch combo and a reset: it suits beginners learning the numbers (1 jab, 2 cross, 3 lead hook, 4 rear hook, 5 lead uppercut, 6 rear uppercut). 5 seconds fits 4 punch combinations with a slip or a roll. 4 seconds is a pressure round, six punch strings back to back. If you run out of breath before the round ends, widen the gap rather than shorten the round.</p>
+<div class="app">
+<strong>Want the voice, not just the count?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.boxingtimer&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcombos-per-round">Boxing Timer 2027: Workout</a> calls combinations aloud with your phone's voice at exactly these gaps (7, 5 or 4 seconds by level) during each round, with prep countdown, end-of-round warning and presets for Boxing, HIIT, Tabata, MMA and EMOM. Beginner combos are free, intermediate and advanced come with Pro. Offline, with ads. Also: <a href="../">the boxing round timer calculator</a>.
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function n(w,g){return w>4?Math.ceil((w-4)/g):0}
+const LV=[["Beginner",7],["Intermediate",5],["Advanced",4]];
+$("lv").onchange=()=>{$("g").value=$("lv").value;render()};
+function render(){
+ const w=Math.max(10,+$("w").value||10),r=Math.max(1,+$("r").value||1),g=Math.max(2,+$("g").value||2);
+ const c=n(w,g);$("pr").textContent=c;$("tot").textContent=c*r;$("gv").textContent=g;$("last").textContent=w-2;
+ const tb=$("t").querySelector("tbody");tb.innerHTML="";
+ LV.forEach(l=>{const k=n(w,l[1]);const tr=document.createElement("tr");tr.innerHTML=`<td>${l[0]}</td><td>${l[1]} s</td><td>${k}</td><td>${k*r}</td>`;tb.appendChild(tr)});
+}
+document.addEventListener("input",e=>{if(e.target.id!=="lv")render()});render();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boxing Round Timer Calculator: how long is my workout? (free)</title>
+<meta name="description" content="Free boxing workout length calculator: rounds, round time, rest, prep, warm-up and cool-down. Get the total time, the time spent punching and the full round schedule with clock times. Presets for boxing, MMA, HIIT, Tabata and EMOM.">
+<link rel="canonical" href="https://ricco020.github.io/boxing-round-timer-calculator/">
+<style>
+:root{--ink:#121417;--paper:#f1efe9;--acc:#d7261e;--rest:#1f7a4d;--prep:#c98a00;--line:#d9d4c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:840px;margin:0 auto;padding:26px 16px 60px}
+h1{font:900 clamp(28px,6vw,48px)/1.05 Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:800 24px/1.2 Georgia,serif;margin-top:34px}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--acc);padding:16px;margin:20px 0;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin-bottom:10px}
+label{font:700 12px monospace;text-transform:uppercase}
+input{font:700 17px monospace;padding:6px;border:2px solid var(--ink);background:#fff;display:block;width:110px}
+.pre button,#gen{font:800 14px monospace;text-transform:uppercase;border:2px solid var(--ink);background:var(--ink);color:#fff;padding:7px 12px;cursor:pointer}
+.pre button:hover,#gen:hover{background:var(--acc)}
+table{border-collapse:collapse;width:100%;font:15px monospace}
+td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+tr.work td:last-child{color:var(--acc);font-weight:700}
+tr.rest td:last-child{color:var(--rest)}
+tr.prep td:last-child,tr.warmup td:last-child,tr.cooldown td:last-child{color:var(--prep)}
+.big{font:900 34px Impact,sans-serif;color:var(--acc)}
+.combo{font:900 40px Impact,sans-serif;letter-spacing:.06em}
+.app{border:3px dashed var(--acc);padding:14px;margin-top:30px;background:#fff4f2}
+.app a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:700 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>How long is <em>12 rounds</em> of boxing, really?</h1>
+<p>Twelve 3-minute rounds is not 36 minutes: with a minute of rest between rounds and a countdown before the first bell, it is 47 minutes 10 seconds. Set your rounds and see the total, the time actually spent working and the schedule round by round.</p>
+<section class="card">
+<div class="row pre" id="pre"></div>
+<div class="row">
+<label>Rounds<input id="r" type="number" min="1" max="99" value="12"></label>
+<label>Round (sec)<input id="w" type="number" min="5" value="180"></label>
+<label>Rest (sec)<input id="re" type="number" min="0" value="60"></label>
+<label>Prep (sec)<input id="p" type="number" min="0" value="10"></label>
+</div>
+<div class="row">
+<label>Warm-up (sec)<input id="wu" type="number" min="0" value="0"></label>
+<label>Cool-down (sec)<input id="cd" type="number" min="0" value="0"></label>
+<label>Start at<input id="st" type="time" value="18:00"></label>
+</div>
+<p>Total <span class="big" id="tot"></span>, of which <strong id="wk"></strong> of work and <strong id="rs"></strong> of rest. Finished at <strong id="end"></strong>.</p>
+<table id="sch"><thead><tr><th>Round</th><th>From</th><th>To</th><th>Phase</th></tr></thead><tbody></tbody></table>
+</section>
+<h2>The formula</h2>
+<p>Total = warm-up + prep + rounds x round time + (rounds - 1) x rest + cool-down. There is no rest after the last round, which is the minute most people count by mistake. Amateur boxing bouts are 3 rounds of 3 minutes with 1 minute of rest, so 11 minutes of clock for 9 minutes of fighting. A Tabata block (8 x 20 s on, 10 s off) is 3 min 50 s, not 4 minutes.</p>
+<h2>Punch numbers and a combo to start with</h2>
+<p>The usual numbering for an orthodox stance: <strong>1</strong> jab, <strong>2</strong> cross, <strong>3</strong> lead hook, <strong>4</strong> rear hook, <strong>5</strong> lead uppercut, <strong>6</strong> rear uppercut. A <strong>b</strong> after a number means to the body, <strong>S</strong> is a slip, <strong>R</strong> a roll.</p>
+<div class="card">
+<div class="row"><label>Level<select id="lv" style="font:700 17px monospace;padding:6px;border:2px solid var(--ink)"><option value="b">Beginner</option><option value="i">Intermediate</option></select></label><button id="gen">New combo</button></div>
+<p class="combo" id="cmb">1 - 2</p>
+<p id="cmbt" style="font:15px monospace"></p>
+</div>
+<div class="app">
+<strong>Want the bell, not just the math?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.boxingtimer&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dround-calculator">Boxing Timer 2027: Workout</a> runs the same rounds (prep countdown, optional warm-up and cool-down, end-of-round warning, presets Boxing, HIIT, Tabata, MMA, EMOM), tints the screen to each phase and can call out punch combinations with your phone's voice while you hit the bag. Beginner combos are free, intermediate and advanced come with Pro. Offline, with ads.
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const P=[["Boxing",12,180,60],["HIIT",8,30,15],["Tabata",8,20,10],["MMA",5,300,60],["EMOM",10,60,0]];
+P.forEach(p=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>{$("r").value=p[1];$("w").value=p[2];$("re").value=p[3];render()};$("pre").appendChild(b)});
+function dur(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;let o=[];if(h)o.push(h+" h");if(m)o.push(m+" min");if(x||!o.length)o.push(x+" s");return o.join(" ")}
+function clk(s){s=((Math.round(s)%86400)+86400)%86400;return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,"0")).join(":")}
+function render(){
+ const r=Math.max(1,Math.min(99,+$("r").value||1)),w=Math.max(5,+$("w").value||5),re=Math.max(0,+$("re").value||0),p=Math.max(0,+$("p").value||0),wu=Math.max(0,+$("wu").value||0),cd=Math.max(0,+$("cd").value||0);
+ const [h,mi]=$("st").value.split(":").map(Number);let t=(h*60+mi)*60;const t0=t;
+ const seg=[];if(wu)seg.push(["warmup","",wu,"Warm-up"]);if(p)seg.push(["prep","",p,"Get ready"]);
+ for(let i=1;i<=r;i++){seg.push(["work",i,w,"Work"]);if(i<r&&re)seg.push(["rest",i,re,"Rest"])}
+ if(cd)seg.push(["cooldown","",cd,"Cool-down"]);
+ const tb=$("sch").querySelector("tbody");tb.innerHTML="";
+ seg.forEach(s=>{const tr=document.createElement("tr");tr.className=s[0];tr.innerHTML=`<td>${s[1]}</td><td>${clk(t)}</td><td>${clk(t+s[2])}</td><td>${s[3]} (${dur(s[2])})</td>`;tb.appendChild(tr);t+=s[2]});
+ $("tot").textContent=dur(t-t0);$("wk").textContent=dur(r*w);$("rs").textContent=dur((r-1)*re);$("end").textContent=clk(t).slice(0,5);
+}
+const L={b:[["1"],["1","1"],["1","2"],["1","1","2"],["2","3"],["1","2","3"],["1","6"],["3","2"],["1","2","1"],["2"]],
+i:[["1","2","3","2"],["1","2","5","2"],["1","6","3","2"],["3","2","3"],["1","1","2","3"],["2","3","2"],["1","2","S","2"],["1","3b","3"],["5","6","3","2"],["1","2","R","2"]]};
+const N={"1":"jab","2":"cross","3":"lead hook","4":"rear hook","5":"lead uppercut","6":"rear uppercut","S":"slip","R":"roll"};
+let prev="";
+function gen(){const l=L[$("lv").value];let c;for(let k=0;k<6;k++){c=l[Math.floor(Math.random()*l.length)].join(" - ");if(c!==prev)break}prev=c;$("cmb").textContent=c;
+ $("cmbt").textContent=c.split(" - ").map(x=>(N[x[0]]||x)+(x.endsWith("b")?" to the body":"")).join(", ")}
+$("gen").onclick=gen;$("lv").onchange=gen;
+document.addEventListener("input",render);document.addEventListener("change",e=>{if(e.target.id!=="lv")render()});render();gen();
+</script>
+</body>
+</html>

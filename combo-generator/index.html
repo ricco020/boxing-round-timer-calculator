@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boxing Combo Generator: Random Punch Combinations by Level (free)</title>
+<meta name="description" content="Free random boxing combo generator: 30 punch combinations from beginner to advanced (jab, cross, hooks, uppercuts, body shots, slips and rolls), called by number and by name, read aloud by your browser if you want.">
+<link rel="canonical" href="https://ricco020.github.io/boxing-round-timer-calculator/combo-generator/">
+<style>
+:root{--ink:#121417;--paper:#f1efe9;--acc:#d7261e;--line:#d9d4c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:840px;margin:0 auto;padding:26px 16px 60px}
+h1{font:900 clamp(28px,6vw,46px)/1.05 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:800 24px/1.2 Georgia,serif;margin-top:34px}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--acc);padding:16px;margin:20px 0;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin-bottom:10px}
+label{font:700 12px monospace;text-transform:uppercase}
+select,button{font:700 17px monospace;padding:6px 10px;border:2px solid var(--ink);background:#fff}
+button{background:var(--ink);color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%;font:15px monospace}
+td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+.big{font:900 clamp(34px,9vw,64px)/1 Impact,sans-serif;color:var(--acc)}
+.say{font:700 20px Georgia,serif;min-height:1.6em}
+.app{border:3px dashed var(--acc);padding:14px;margin-top:30px;background:#fff4f2}
+.app a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:700 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>Boxing combo <em>generator</em></h1>
+<p>Press the button and get a random punch combination at your level, in boxing numbers and in words. The generator never gives the same combination twice in a row. Beginner combos are 1 to 3 punches, intermediate add body shots, slips and rolls, advanced go up to six punches. Tick "read aloud" and your browser calls it for you while you shadow box.</p>
+<section class="card">
+<div class="row">
+<label>Level<select id="lv"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></label>
+<label><input id="voice" type="checkbox"> read aloud</label>
+<button id="go" type="button">Next combo</button>
+<button id="auto" type="button">Auto every <span id="gv">5</span> s</button>
+</div>
+<div class="big" id="num">1-2-3-2</div>
+<div class="say" id="say">jab, cross, lead hook, cross</div>
+</section>
+<h2>The 30 combinations, by level</h2>
+<p>Numbers follow the universal boxing system for an orthodox stance: 1 jab, 2 cross, 3 lead hook, 4 rear hook, 5 lead uppercut, 6 rear uppercut. "b" means to the body, S is a slip, R is a roll. Southpaws keep the same numbers: 1 is still the lead hand. On average a beginner combo throws 2.1 punches, an intermediate one 3.5 and an advanced one 4.3.</p>
+<div class="card"><table><thead><tr><th>Level</th><th>Call</th><th>Punches</th><th>Count</th></tr></thead><tbody>
+<tr><td>Beginner</td><td>1</td><td>jab</td><td>1</td></tr>
+<tr><td>Beginner</td><td>1-1</td><td>jab, jab</td><td>2</td></tr>
+<tr><td>Beginner</td><td>1-2</td><td>jab, cross</td><td>2</td></tr>
+<tr><td>Beginner</td><td>1-1-2</td><td>jab, jab, cross</td><td>3</td></tr>
+<tr><td>Beginner</td><td>2-3</td><td>cross, lead hook</td><td>2</td></tr>
+<tr><td>Beginner</td><td>1-2-3</td><td>jab, cross, lead hook</td><td>3</td></tr>
+<tr><td>Beginner</td><td>1-6</td><td>jab, rear uppercut</td><td>2</td></tr>
+<tr><td>Beginner</td><td>3-2</td><td>lead hook, cross</td><td>2</td></tr>
+<tr><td>Beginner</td><td>1-2-1</td><td>jab, cross, jab</td><td>3</td></tr>
+<tr><td>Beginner</td><td>2</td><td>cross</td><td>1</td></tr>
+<tr><td>Intermediate</td><td>1-2-3-2</td><td>jab, cross, lead hook, cross</td><td>4</td></tr>
+<tr><td>Intermediate</td><td>1-2-5-2</td><td>jab, cross, lead uppercut, cross</td><td>4</td></tr>
+<tr><td>Intermediate</td><td>1-6-3-2</td><td>jab, rear uppercut, lead hook, cross</td><td>4</td></tr>
+<tr><td>Intermediate</td><td>3-2-3</td><td>lead hook, cross, lead hook</td><td>3</td></tr>
+<tr><td>Intermediate</td><td>1-1-2-3</td><td>jab, jab, cross, lead hook</td><td>4</td></tr>
+<tr><td>Intermediate</td><td>2-3-2</td><td>cross, lead hook, cross</td><td>3</td></tr>
+<tr><td>Intermediate</td><td>1-2-S-2</td><td>jab, cross, slip, cross</td><td>3</td></tr>
+<tr><td>Intermediate</td><td>1-3b-3</td><td>jab, lead hook to the body, lead hook</td><td>3</td></tr>
+<tr><td>Intermediate</td><td>5-6-3-2</td><td>lead uppercut, rear uppercut, lead hook, cross</td><td>4</td></tr>
+<tr><td>Intermediate</td><td>1-2-R-2</td><td>jab, cross, roll, cross</td><td>3</td></tr>
+<tr><td>Advanced</td><td>1-2-3-4</td><td>jab, cross, lead hook, rear hook</td><td>4</td></tr>
+<tr><td>Advanced</td><td>1-6-3-2-5</td><td>jab, rear uppercut, lead hook, cross, lead uppercut</td><td>5</td></tr>
+<tr><td>Advanced</td><td>1-2-S-2-3-2</td><td>jab, cross, slip, cross, lead hook, cross</td><td>5</td></tr>
+<tr><td>Advanced</td><td>1-3b-3-2</td><td>jab, lead hook to the body, lead hook, cross</td><td>4</td></tr>
+<tr><td>Advanced</td><td>2-R-2-3-2</td><td>cross, roll, cross, lead hook, cross</td><td>4</td></tr>
+<tr><td>Advanced</td><td>1-2-3-4-5-6</td><td>jab, cross, lead hook, rear hook, lead uppercut, rear uppercut</td><td>6</td></tr>
+<tr><td>Advanced</td><td>1-1b-2-3</td><td>jab, jab to the body, cross, lead hook</td><td>4</td></tr>
+<tr><td>Advanced</td><td>S-R-3-2</td><td>slip, roll, lead hook, cross</td><td>2</td></tr>
+<tr><td>Advanced</td><td>3b-3-2-5</td><td>lead hook to the body, lead hook, cross, lead uppercut</td><td>4</td></tr>
+<tr><td>Advanced</td><td>1-2-1-4b-3</td><td>jab, cross, jab, rear hook to the body, lead hook</td><td>5</td></tr>
+</tbody></table></div>
+<h2>How to train with it</h2>
+<p>Leave 7 seconds between calls as a beginner, 5 at intermediate level and 4 when advanced: that is the time to throw, reset your guard and listen to the next call. On the heavy bag, throw every punch with full rotation and return to guard. In shadow boxing, add a step or a pivot after each combo. Defensive moves (slip, roll) count as moves, not punches. How many combos fit in a round at each gap: <a href="../combos-per-round/">combos per round calculator</a>.</p>
+<div class="app">
+<strong>Want it during real rounds, hands-free?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.boxingtimer&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcombo-generator">Boxing Timer 2027: Workout</a> calls these same combinations aloud with your phone's voice during each work round, at 7, 5 or 4 seconds by level, with prep countdown, end-of-round warning and presets for Boxing, HIIT, Tabata, MMA and EMOM. Beginner combos are free, intermediate and advanced callouts come with Pro. Works offline, with ads in the free version. Also: <a href="../">the boxing round timer calculator</a>.
+</div>
+</main>
+<script>
+const LIB={"beginner": [["1"], ["1", "1"], ["1", "2"], ["1", "1", "2"], ["2", "3"], ["1", "2", "3"], ["1", "6"], ["3", "2"], ["1", "2", "1"], ["2"]], "intermediate": [["1", "2", "3", "2"], ["1", "2", "5", "2"], ["1", "6", "3", "2"], ["3", "2", "3"], ["1", "1", "2", "3"], ["2", "3", "2"], ["1", "2", "S", "2"], ["1", "3b", "3"], ["5", "6", "3", "2"], ["1", "2", "R", "2"]], "advanced": [["1", "2", "3", "4"], ["1", "6", "3", "2", "5"], ["1", "2", "S", "2", "3", "2"], ["1", "3b", "3", "2"], ["2", "R", "2", "3", "2"], ["1", "2", "3", "4", "5", "6"], ["1", "1b", "2", "3"], ["S", "R", "3", "2"], ["3b", "3", "2", "5"], ["1", "2", "1", "4b", "3"]]};
+const GAP={"beginner": 7, "intermediate": 5, "advanced": 4};
+const N={"1": "jab", "2": "cross", "3": "lead hook", "4": "rear hook", "5": "lead uppercut", "6": "rear uppercut", "S": "slip", "R": "roll"};
+const $=id=>document.getElementById(id);
+function name(c){return c.endsWith("b")?N[c[0]]+" to the body":N[c]}
+let prev=null,timer=null;
+function pick(lv){const L=LIB[lv];for(let i=0;i<6;i++){const c=L[Math.floor(Math.random()*L.length)];if(prev===null||c.join()!==prev.join())return c}return L[0]}
+function next(){const c=pick($("lv").value);prev=c;$("num").textContent=c.join("-");const s=c.map(name).join(", ");$("say").textContent=s;
+ if($("voice").checked&&"speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(s))}}
+$("go").onclick=next;
+$("lv").onchange=()=>{$("gv").textContent=GAP[$("lv").value];prev=null;if(timer){clearInterval(timer);timer=setInterval(next,GAP[$("lv").value]*1000)}next()};
+$("auto").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("auto").firstChild.textContent="Auto every "}else{next();timer=setInterval(next,GAP[$("lv").value]*1000);$("auto").firstChild.textContent="Stop, every "}};
+</script>
+</body>
+</html>
